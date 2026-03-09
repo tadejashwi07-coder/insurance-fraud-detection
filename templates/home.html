@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Insurance Fraud Detection</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .card {
+            width: 480px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+        .btn-primary {
+            background-color: #4CAF50;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4">
+        <a class="navbar-brand font-weight-bold text-success" href="#">FraudDetectPro</a>
+    </nav>
+    <div class="card mx-auto">
+        <div class="card-body">
+            <h3 class="card-title text-center text-success mb-2">Insurance Fraud Detection</h3>
+            <p class="text-center text-muted mb-4">Enter claim details and press <strong>Check Fraud</strong> to evaluate.</p>
+            <form action="/predict" method="post" novalidate>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="age">Age</label>
+                        <input type="number" class="form-control" id="age" name="age" placeholder="e.g. 35" required>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="policy_number">Policy Number</label>
+                        <input type="number" class="form-control" id="policy_number" name="policy_number" placeholder="e.g. 123456" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="incident_severity">Incident Severity</label>
+                        <select class="form-control" id="incident_severity" name="incident_severity" required>
+                            <option value="">Choose...</option>
+                            <option>Major Damage</option>
+                            <option>Minor Damage</option>
+                            <option>Total Loss</option>
+                            <option>Trivial Damage</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="authorities_contacted">Authorities Contacted</label>
+                        <select class="form-control" id="authorities_contacted" name="authorities_contacted" required>
+                            <option value="">Choose...</option>
+                            <option>Ambulance</option>
+                            <option>Fire</option>
+                            <option>Other</option>
+                            <option>Police</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="total_claim_amount">Total Claim Amount</label>
+                    <input type="number" class="form-control" id="total_claim_amount" name="total_claim_amount" placeholder="e.g. 50000" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Check Fraud</button>
+            </form>
+        </div>
+    </div>
+    <footer class="text-center text-white-50 mt-4">
+        &copy; 2026 FraudDetectPro. All rights reserved.
+    </footer>
+</body>
+</html>

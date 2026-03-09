@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Prediction Result</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .card {
+            width: 480px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+        .btn-primary {
+            background-color: #2196F3;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #1976D2;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4">
+        <a class="navbar-brand font-weight-bold text-success" href="#">FraudDetectPro</a>
+    </nav>
+    <div class="card mx-auto">
+        <div class="card-body text-center">
+            <h3 class="card-title mb-4" style="color: {{ color }};">
+                Prediction: <strong>{{ result }}</strong>
+            </h3>
+            <p class="text-muted mb-4">The model has evaluated the information you provided and produced the classification below.</p>
+            {% if probability is not none %}
+                <p class="mt-2">Fraud probability: <strong>{{ '{:.1%}'.format(probability) }}</strong></p>
+            {% endif %}
+            <a href="/" class="btn btn-primary">Check Another Claim</a>
+        </div>
+    </div>
+    <footer class="text-center text-white-50 mt-4">
+        &copy; 2026 FraudDetectPro. All rights reserved.
+    </footer>
+</body>
+</html>
